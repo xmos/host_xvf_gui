@@ -49,8 +49,10 @@ pipeline {
     )
     string(
       name: 'INFR_APPS_VERSION',
-      // develop, until a release supports the Experimental scope in README.rst
-      defaultValue: 'develop',
+      // Needs the Experimental scope (infr_apps develop) and devices metadata for host
+      // software (https://github.com/xmos/infr_apps/pull/300). Change to a release tag
+      // when a release includes both.
+      defaultValue: 'feature/host_devices',
       description: 'The infr_apps version'
     )
   }
