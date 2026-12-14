@@ -14,14 +14,15 @@ def checkoutRepo() {
   }
 }
 
-// Run the host test suite in a fresh venv. --require-gui makes the window tests
-// fail, rather than skip, if the agent's Python has no working Tk or display.
-def runHostTests() {
+// Run the host test suite in a fresh venv. With requireGui, --require-gui makes
+// the window tests fail, rather than skip, if Tk cannot open a window.
+def runHostTests(boolean requireGui) {
+  def guiOption = requireGui ? '--require-gui' : ''
   dir("${REPO_NAME}/tests") {
     createVenv(reqFile: 'requirements.txt')
     withVenv {
       try {
-        sh 'python -m pytest -v --require-gui --junitxml=pytest_result.xml'
+        sh "python -m pytest -v ${guiOption} --junitxml=pytest_result.xml"
       } finally {
         if (fileExists('pytest_result.xml')) {
           junit 'pytest_result.xml'
@@ -114,7 +115,10 @@ pipeline {
           steps {
             script {
               checkoutRepo()
-              runHostTests()
+              // The macOS agent runs as a background service and cannot open
+              // windows, so the window tests are skipped there. See
+              // https://github.com/xmos/host_xvf_gui/issues/1
+              runHostTests(false)
             }
           }
           post {
@@ -131,7 +135,7 @@ pipeline {
           steps {
             script {
               checkoutRepo()
-              runHostTests()
+              runHostTests(true)
             }
           }
           post {
