@@ -9,7 +9,8 @@ host_xvf_gui: GUI for configuring XVF devices
 :scope: Experimental
 :description: Desktop GUI for tuning XVF voice processors
 :category: Voice
-:keywords: USB, Serial interface, Utility
+:keywords: USB, serial interface, utility
+:devices: xvf3620
 
 *******
 Summary

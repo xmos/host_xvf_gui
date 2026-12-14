@@ -49,7 +49,8 @@ pipeline {
     )
     string(
       name: 'INFR_APPS_VERSION',
-      defaultValue: 'v4.0.0',
+      // develop, until a release supports the Experimental scope in README.rst
+      defaultValue: 'develop',
       description: 'The infr_apps version'
     )
   }
