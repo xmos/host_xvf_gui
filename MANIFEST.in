@@ -1,0 +1,4 @@
+include CHANGELOG.rst settings.yml
+recursive-include doc *.inc *.rst
+recursive-include tests *.py requirements.txt
+include tools/update_register_map.py
