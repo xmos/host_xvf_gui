@@ -103,6 +103,14 @@ pipeline {
                 }
               }
             }
+            stage('Archive') {
+              steps {
+                // Makes host_xvf_gui_sw.zip for the software release. host_ has no
+                // default archive type; 'lib' archives this repository only. Keep this
+                // stage last: it runs git clean, which deletes dist/.
+                archiveSandbox(repoName: REPO_NAME, archiveType: 'lib')
+              }
+            }
           }
           post {
             cleanup {
