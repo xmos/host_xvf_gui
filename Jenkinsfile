@@ -1,6 +1,6 @@
 // This file relates to internal XMOS infrastructure and should be ignored by external users
 
-@Library('xmos_jenkins_shared_library@v0.56.0') _
+@Library('xmos_jenkins_shared_library@v0.57.0') _
 
 getApproval()
 
@@ -105,10 +105,9 @@ pipeline {
             }
             stage('Archive') {
               steps {
-                // Makes host_xvf_gui_sw.zip for the software release. host_ has no
-                // default archive type; 'lib' archives this repository only. Keep this
-                // stage last: it runs git clean, which deletes dist/.
-                archiveSandbox(repoName: REPO_NAME, archiveType: 'lib')
+                // Makes host_xvf_gui_sw.zip for the software release. host_ is not a
+                // known archive type, so archiveSandbox archives the committed source.
+                archiveSandbox(repoName: REPO_NAME)
               }
             }
           }
