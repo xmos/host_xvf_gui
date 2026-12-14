@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "host_xvf_gui"
+version = "0.1.0"
+description = "GUI for configuring XMOS XVF3620 voice processors"
+readme = "README.rst"
+license = "LicenseRef-XMOS-Public-1.0"
+license-files = ["LICENSE.rst"]
+authors = [{ name = "XMOS Ltd" }]
+requires-python = ">=3.10"
+dependencies = ["pyserial==3.5"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Operating System :: POSIX :: Linux",
+    "Environment :: X11 Applications",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+]
+
+[project.urls]
+Repository = "https://github.com/xmos/host_xvf_gui"
+
+[project.scripts]
+host_xvf_gui = "host_xvf_gui.__main__:main"
+
+[tool.setuptools]
+packages = ["host_xvf_gui", "host_xvf_gui.data"]
+
+[tool.setuptools.package-data]
+"host_xvf_gui.data" = ["*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

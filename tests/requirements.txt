@@ -1,0 +1,9 @@
+# python_version 3.12
+#
+# Test environment. Run from this directory:
+#   python -m pip install -r requirements.txt
+#   python -m pytest
+# CI adds --require-gui so that the window tests fail rather than skip.
+-e ..
+pyserial==3.5
+pytest==9.2.0

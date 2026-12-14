@@ -1,0 +1,16 @@
+# Editor and OS files
+*~
+*.swp
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv*/
+build/
+dist/
+.pytest_cache/
+
+# Startup file editing leftovers, if a test or the GUI is interrupted
+*.xc.tmp
