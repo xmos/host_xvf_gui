@@ -16,12 +16,12 @@ def checkoutRepo() {
 
 // Run the host test suite in a fresh venv. --require-gui makes the window tests
 // fail, rather than skip, if the agent's Python has no working Tk or display.
-def runHostTests(String launcher = '') {
+def runHostTests() {
   dir("${REPO_NAME}/tests") {
     createVenv(reqFile: 'requirements.txt')
     withVenv {
       try {
-        sh "${launcher} python -m pytest -v --require-gui --junitxml=pytest_result.xml"
+        sh 'python -m pytest -v --require-gui --junitxml=pytest_result.xml'
       } finally {
         if (fileExists('pytest_result.xml')) {
           junit 'pytest_result.xml'
@@ -98,23 +98,6 @@ pipeline {
                   archiveArtifacts artifacts: 'dist/*', fingerprint: true
                 }
               }
-            }
-          }
-          post {
-            cleanup {
-              xcoreCleanSandbox()
-            }
-          }
-        }
-
-        stage('Tests: Linux') {
-          agent {
-            label 'x86_64 && linux'
-          }
-          steps {
-            script {
-              checkoutRepo()
-              runHostTests('xvfb-run -a')  // the window tests need an X display
             }
           }
           post {

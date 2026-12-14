@@ -5,9 +5,8 @@ host_xvf_gui: GUI for configuring XVF devices
 Installation
 ============
 
-Use Python 3.10 or later with Tkinter. On Windows, include Tcl/Tk when
-installing Python. On Linux, install your distribution's Tkinter package if
-it is not already present (for example, ``python3-tk`` on Debian or Ubuntu).
+The GUI runs on Windows and macOS. Use Python 3.10 or later with Tkinter.
+On Windows, include Tcl/Tk when installing Python.
 
 On macOS, use a Python that includes Tk 8.6 or later, such as one from the
 python.org installer or from ``uv python install``. Python builds that use
@@ -16,7 +15,7 @@ which Tk a Python uses, run::
 
     python3 -c "import tkinter; print(tkinter.TkVersion)"
 
-From the repository root, on macOS or Linux::
+From the repository root, on macOS::
 
     python3 -m venv .venv
     .venv/bin/python -m pip install .
@@ -36,8 +35,7 @@ Connecting
 
 Connect a board running XVF3620 USB firmware, such as the ``UA`` build of
 ``sw_xvf3620``. This firmware exposes a USB CDC virtual COM port. Close any
-serial terminal using the same port. On Linux your account needs permission
-to access the serial device.
+serial terminal using the same port.
 
 The GUI detects standard XMOS XVF3620 USB IDs at startup. To choose a port
 yourself, select **Device > Connect to Port**, or launch with

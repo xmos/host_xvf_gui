@@ -41,7 +41,7 @@ See the `user guide <doc/rst/host_xvf_gui.rst>`_ for installation and usage.
 Known issues
 ************
 
-* Curretly only supports XVF3630 (``sw_xvf3620`` USB builds).
+* Currently only supports XVF3620 (``sw_xvf3620`` USB builds).
 * ``AFENEXT_AGC_INIT_GAIN_DB`` cannot be written through the control interface in lib_afenext 1.0.0:
   the firmware acknowledges the write but has no handler for it. The GUI treats the register as
   read-only.
@@ -59,7 +59,7 @@ Development repo
 Host system requirements
 ************************
 
-* Runs on Windows, macOS and Linux
+* Windows or macOS
 * Python 3.10 or later, including Tkinter
 * pyserial 3.5 (installed automatically)
 

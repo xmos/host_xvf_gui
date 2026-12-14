@@ -16,8 +16,6 @@ classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: Microsoft :: Windows",
     "Operating System :: MacOS",
-    "Operating System :: POSIX :: Linux",
-    "Environment :: X11 Applications",
     "Environment :: Win32 (MS Windows)",
     "Environment :: MacOS X",
 ]
