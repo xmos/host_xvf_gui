@@ -6,6 +6,10 @@ Skipped where Tkinter or a display is unavailable, unless pytest is run with
 --require-gui, as CI does, in which case they fail.
 """
 
+import functools
+import signal
+import subprocess
+import sys
 import time
 
 import pytest
@@ -23,6 +27,41 @@ except ImportError as error:  # not installed, or installed with a broken Tcl/Tk
     TK_IMPORT_ERROR = error
 
 XVF_PORT = PortInfo("FAKE0", "XVF3620 (UAC2.0)", 0x20B1, 0x4E02)
+TK_PROBE = "import tkinter; tkinter.Tk().destroy()"
+
+
+def probe_window(code=TK_PROBE):
+    """Try to open a Tk window in a child process.
+
+    On macOS without access to the window server (for example, a CI agent
+    that runs as a background service), Tk aborts the whole process instead
+    of raising an error, so the test process must not try first. Returns None
+    if a window opens, or the reason it cannot.
+    """
+    try:
+        result = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True,
+                                timeout=60, check=False)
+    except subprocess.TimeoutExpired:
+        return "opening a Tk window did not finish within 60 s"
+    if result.returncode == 0:
+        return None
+    if result.returncode < 0:
+        try:
+            how = f"was stopped by {signal.Signals(-result.returncode).name}"
+        except ValueError:
+            how = f"was stopped by signal {-result.returncode}"
+    else:
+        how = f"exited with code {result.returncode}"
+    lines = result.stderr.strip().splitlines()
+    detail = f": {lines[-1]}" if lines else ""
+    return f"a process that opens a Tk window {how}{detail}"
+
+
+@functools.lru_cache(maxsize=None)
+def window_unavailable_reason():
+    if tk is None:
+        return f"cannot import tkinter: {TK_IMPORT_ERROR}"
+    return probe_window()
 
 
 class ScriptedDialogs:
@@ -65,6 +104,16 @@ class ScriptedDialogs:
         return [kind for kind, _title, _message in self.shown]
 
 
+def test_window_probe_reports_a_crash():
+    # This test does not need a display: it checks that the probe survives a
+    # child process that aborts, as Tk does on macOS without a window server.
+    reason = probe_window("import os; os.abort()")
+    assert reason is not None and "Tk window" in reason
+    if sys.platform != "win32":
+        assert "SIGABRT" in reason
+    assert probe_window("pass") is None
+
+
 @pytest.fixture
 def root(request):
     def unavailable(reason):
@@ -72,8 +121,9 @@ def root(request):
             pytest.fail(f"the window tests need Tkinter and a display: {reason}", pytrace=False)
         pytest.skip(reason)
 
-    if tk is None:
-        unavailable(f"cannot import tkinter: {TK_IMPORT_ERROR}")
+    reason = window_unavailable_reason()
+    if reason:
+        unavailable(reason)
     try:
         root = tk.Tk()
     except tk.TclError as error:
